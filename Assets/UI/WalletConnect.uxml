@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="WalletConnect.uss" />
+    <ui:VisualElement name="root" class="root">
+
+        <!-- Column 1: Wallet / connection -->
+        <ui:VisualElement name="wallet-panel" class="wallet-panel">
+            <ui:VisualElement class="wallet-header">
+                <ui:Label text="AAVEGOTCHI" class="title" />
+                <ui:Label text="CHOOSE YOUR AAVEGOTCHI" class="subtitle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="wallet-content">
+                <ui:Label name="status-label" text="Initializing..." class="status" />
+                <ui:Label name="address-label" text="" class="address" />
+                <ui:Button name="connect-btn" text="Connect Wallet" class="connect-btn" />
+                <ui:VisualElement name="loading-panel" style="display: none; width: 100%;">
+                    <ui:Label text="Loading Aavegotchis..." class="status" />
+                </ui:VisualElement>
+                <ui:VisualElement name="empty-panel" style="display: none; width: 100%;">
+                    <ui:Label text="No Aavegotchis found on this wallet." class="hint" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Column 2: Gotchi display (transparent viewport + footer info) -->
+        <ui:VisualElement name="display-panel" class="display-panel">
+            <ui:VisualElement name="gotchi-viewport" class="gotchi-viewport" />
+            <ui:VisualElement name="viewer-panel" class="display-footer" style="display: none;">
+                <ui:Label name="selected-name"  text="" class="gotchi-name" />
+                <ui:Label name="selected-id"    text="" class="gotchi-meta" />
+                <ui:Label name="selected-haunt" text="" class="gotchi-meta" />
+                <ui:VisualElement class="divider" />
+                <ui:VisualElement class="traits-container">
+                    <ui:Label name="trait-nrg" text="" class="trait-row" />
+                    <ui:Label name="trait-agg" text="" class="trait-row" />
+                    <ui:Label name="trait-spk" text="" class="trait-row" />
+                    <ui:Label name="trait-brn" text="" class="trait-row" />
+                </ui:VisualElement>
+                <ui:VisualElement class="divider" />
+                <ui:Button name="play-btn" text="&#9654;  Play" class="play-btn" style="display: none;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Column 3: Selection grid -->
+        <ui:VisualElement name="grid-panel" class="grid-panel">
+            <ui:VisualElement name="sort-bar" class="sort-bar">
+                <ui:Label text="SORT BY" class="sort-label" />
+                <ui:Button name="sort-name-btn" text="Name" class="sort-btn sort-btn-active" />
+                <ui:Button name="sort-brs-btn" text="Rarity" class="sort-btn" />
+            </ui:VisualElement>
+            <ui:ScrollView name="gotchi-grid" class="gotchi-grid"
+                           horizontal-scroller-visibility="Hidden"
+                           vertical-scroller-visibility="Auto" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

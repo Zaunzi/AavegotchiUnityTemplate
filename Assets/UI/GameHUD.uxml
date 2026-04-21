@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xsi:noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd">
+    <ui:Template name="GameHUD" />
+    <Style src="GameHUD.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root">
+        <ui:VisualElement name="crosshair" class="crosshair" />
+    </ui:VisualElement>
+</ui:UXML>
